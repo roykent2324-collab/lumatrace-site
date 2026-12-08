@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>溯光 LumaTrace · 把光的来路，走一遍</title>
+  <meta name="description" content="溯光 LumaTrace 是一支研究光电智能的团队，方向包括光计算架构、智能感知、光电芯片与系统、数据与算法。把光的来路，走一遍。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="溯光 LumaTrace · 把光的来路，走一遍">
+  <meta property="og:description" content="溯光是一支研究光电智能的团队。我们研究光如何计算、如何感知、如何成为系统。">
+  <meta property="og:image" content="assets/mark-512.png">
+  <meta name="theme-color" content="#05070B">
+  <link rel="icon" type="image/png" href="assets/mark-64.png">
+  <link rel="apple-touch-icon" href="assets/mark-256.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 贯穿全站的两条框线 -->
+  <div class="frame" aria-hidden="true"></div>
+
+  <!-- 静态星野 -->
+  <div class="starfield" aria-hidden="true">
+    <svg class="sky-star sky-star-a" viewBox="0 0 24 24"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+    <svg class="sky-star sky-star-b" viewBox="0 0 24 24"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+    <svg class="sky-star sky-star-c" viewBox="0 0 24 24"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="溯光 LumaTrace — 回到观测点">
+        <img class="brand-mark" src="assets/mark-64.png" alt="" width="22" height="22">
+        <span class="brand-name">溯光</span>
+        <span class="brand-latin" aria-hidden="true">LUMATRACE</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#about"><span class="nav-en" aria-hidden="true">Prologue</span><span class="nav-cn">序</span></a>
+        <a href="#creed"><span class="nav-en" aria-hidden="true">Creed</span><span class="nav-cn">信条</span></a>
+        <a href="#research"><span class="nav-en" aria-hidden="true">Research</span><span class="nav-cn">方向</span></a>
+        <a href="#team"><span class="nav-en" aria-hidden="true">Team</span><span class="nav-cn">观测者</span></a>
+        <a href="#log"><span class="nav-en" aria-hidden="true">Log</span><span class="nav-cn">记录</span></a>
+        <a href="#contact"><span class="nav-en" aria-hidden="true">Contact</span><span class="nav-cn">联络</span></a>
+      </nav>
+    </div>
+    <span class="scroll-progress" aria-hidden="true"></span>
+  </header>
+
+  <main id="main">
+    <!-- 首屏 · 观测起点 -->
+    <section class="hero" id="top">
+      <div class="hero-frame" aria-hidden="true">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="hero-rulers"></div>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-hero style="--d:.05s">
+            <svg class="star-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+            OBSERVATION 001 · OPTICAL INTELLIGENCE
+          </p>
+          <h1 class="hero-title" data-hero style="--d:.16s"><span class="t-line">把光的来路，</span><span class="t-line t-indent">走一遍</span></h1>
+          <p class="hero-sub" data-hero style="--d:.3s">溯光是一支研究光电智能的团队。我们研究光如何计算、如何感知、如何成为系统。</p>
+          <a class="hero-cta" href="#about" data-hero style="--d:.44s">进入观测<span class="cta-arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-mark" data-hero style="--d:.2s">
+          <span class="hero-halo" aria-hidden="true"></span>
+          <svg class="hero-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+          <span class="hero-axis" aria-hidden="true"></span>
+          <div class="hero-mark-img">
+            <img src="assets/mark.png" alt="溯光 LumaTrace 徽标：白色线稿的圆形徽标，中央尖塔顶端一枚四芒星，右侧电路走线" width="399" height="399">
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-foot">
+        <span class="hero-coords" aria-hidden="true">RA 05h 35m 17s · DEC −05° 23′</span>
+        <span class="hero-ruler-bar" aria-hidden="true"></span>
+        <a class="scroll-cue" href="#about">SCROLL</a>
+      </div>
+    </section>
+
+    <!-- 02 · 序 / 名之解 -->
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-rail" data-reveal>
+          <p class="rail-index">02</p>
+          <p class="rail-label">PROLOGUE · 名之解</p>
+          <span class="rail-line" aria-hidden="true"></span>
+        </div>
+        <div class="about-main">
+          <div class="glyph-map" data-reveal>
+            <div class="glyph-cell">
+              <span class="glyph-char">溯</span>
+              <p class="glyph-note">溯 sù ｜ 逆流而上 ｜ TRACE BACK</p>
+            </div>
+            <div class="glyph-cell">
+              <span class="glyph-char">光</span>
+              <p class="glyph-note">光 guāng ｜ 光迹 · 光源 ｜ LIGHT</p>
+            </div>
+          </div>
+          <h2 class="about-title" data-reveal>溯，逆流而上</h2>
+          <p class="about-lead" data-reveal>「溯」是逆流而上；「光」，是我们追溯的源头。沿着光走过的路，回到它出发的地方——这是名字，也是方法。</p>
+          <div class="about-copy" data-reveal>
+            <p>我们关心一件事：光从哪里来，又能去往何处。</p>
+            <p>我们做慢功夫：从物理到器件，从器件到系统；不跳过任何一层，也不提前宣布抵达。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · 信条 -->
+    <section class="section creed" id="creed">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="sec-kicker"><span class="kicker-index">03</span>CREED · 术之则</p>
+          <h2 class="sec-title">光不喧哗，它只是抵达</h2>
+        </header>
+        <ol class="creed-list">
+          <li data-reveal>
+            <span class="creed-mark" aria-hidden="true">壹</span>
+            <p>我们相信慢功夫：先问物理允许什么，再问工程能做什么。</p>
+          </li>
+          <li data-reveal style="--delay:.1s">
+            <span class="creed-mark" aria-hidden="true">贰</span>
+            <p>「蚀」是版画的工序，也是芯片的工序——以光为刀，做一次精确的减法。</p>
+          </li>
+          <li data-reveal style="--delay:.2s">
+            <span class="creed-mark" aria-hidden="true">叁</span>
+            <p>让光成为方法，而不是修辞。</p>
+          </li>
+        </ol>
+        <div class="process" data-reveal>
+          <span class="process-line" aria-hidden="true"></span>
+          <div class="process-node">
+            <svg class="node-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+            <span class="node-index">01</span>
+            <p class="node-title">原理探索</p>
+            <p class="node-note">先问物理允许什么</p>
+          </div>
+          <div class="process-node">
+            <svg class="node-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+            <span class="node-index">02</span>
+            <p class="node-title">器件验证</p>
+            <p class="node-note">再问工程能做什么</p>
+          </div>
+          <div class="process-node">
+            <svg class="node-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+            <span class="node-index">03</span>
+            <p class="node-title">系统集成</p>
+            <p class="node-note">直到光成为系统</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · 方向 -->
+    <section class="section research" id="research">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="sec-kicker"><span class="kicker-index">04</span>RESEARCH · 方向</p>
+          <h2 class="sec-title">从一束光，到一套系统</h2>
+        </header>
+        <ol class="research-list">
+          <li class="research-row" data-reveal>
+            <span class="research-index">01</span>
+            <div class="research-main">
+              <h3 class="research-title">光计算架构</h3>
+              <p class="research-en">OPTICAL COMPUTING</p>
+            </div>
+            <p class="research-desc">让光从信使，变成计算本身。</p>
+            <svg class="research-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+          </li>
+          <li class="research-row" data-reveal style="--delay:.06s">
+            <span class="research-index">02</span>
+            <div class="research-main">
+              <h3 class="research-title">智能感知</h3>
+              <p class="research-en">INTELLIGENT SENSING</p>
+            </div>
+            <p class="research-desc">让机器在光里读懂世界，而不只是拍下世界。</p>
+            <svg class="research-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+          </li>
+          <li class="research-row" data-reveal style="--delay:.12s">
+            <span class="research-index">03</span>
+            <div class="research-main">
+              <h3 class="research-title">光电芯片与系统</h3>
+              <p class="research-en">PHOTONIC CHIPS &amp; SYSTEMS</p>
+            </div>
+            <p class="research-desc">芯片是光的居所，系统是光的道路。</p>
+            <svg class="research-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+          </li>
+          <li class="research-row" data-reveal style="--delay:.18s">
+            <span class="research-index">04</span>
+            <div class="research-main">
+              <h3 class="research-title">数据与算法</h3>
+              <p class="research-en">DATA &amp; ALGORITHMS</p>
+            </div>
+            <p class="research-desc">从光里读出的数据，需要被理解。</p>
+            <svg class="research-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 05 · 观测者 -->
+    <section class="section team" id="team">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="sec-kicker"><span class="kicker-index">05</span>TEAM · 观测者</p>
+          <h2 class="sec-title">观测者，也是同行者</h2>
+        </header>
+        <div class="team-grid" data-reveal>
+          <article class="member">
+            <h3 class="member-name">
+              <svg class="member-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+              李溯
+            </h3>
+            <p class="member-role">联合创始人 · 光计算</p>
+            <p class="member-line">光计算架构 / 光学矩阵与互联</p>
+          </article>
+          <article class="member">
+            <h3 class="member-name">
+              <svg class="member-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+              陈望
+            </h3>
+            <p class="member-role">算法负责人</p>
+            <p class="member-line">信号重建 / 模型优化</p>
+          </article>
+          <article class="member">
+            <h3 class="member-name">
+              <svg class="member-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+              林澈
+            </h3>
+            <p class="member-role">芯片负责人</p>
+            <p class="member-line">光电芯片 / 器件与集成</p>
+          </article>
+          <article class="member">
+            <h3 class="member-name">
+              <svg class="member-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"/></svg>
+              周星
+            </h3>
+            <p class="member-role">系统负责人</p>
+            <p class="member-line">光电系统 / 整机验证</p>
+          </article>
+          <a class="team-join" href="mailto:hello@lumatrace.team?subject=加入溯光">
+            <span class="join-label">加入我们</span>
+            <span class="join-sub">与追光的人同行</span>
+            <span class="join-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · 观测记录 -->
+    <section class="section log" id="log">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <p class="sec-kicker"><span class="kicker-index">06</span>OBSERVATION LOG · 持续更新</p>
+          <h2 class="sec-title">观测记录</h2>
+        </header>
+        <details class="log-item" data-reveal>
+          <summary>
+            <span class="log-date">20XX</span>
+            <span class="log-title">此处将收录团队的实验、论文与思考</span>
+            <span class="log-badge">持续更新</span>
+          </summary>
+          <p class="log-body">内容尚少，但会持续更新——观测一旦开始，就不该中断。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 07 · 联络 -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-left" data-reveal>
+          <p class="sec-kicker"><span class="kicker-index">07</span>CONTACT · 联络</p>
+          <h2 class="contact-title">写信给我们。</h2>
+          <p class="contact-intro">合作、加入，或只是想聊聊光，都欢迎。我们读每一封信。</p>
+          <button class="copy-btn" type="button" data-copy="hello@lumatrace.team">复制邮箱</button>
+        </div>
+        <div class="contact-table" data-reveal style="--delay:.12s">
+          <div class="contact-row">
+            <span class="c-label">EMAIL</span>
+            <a class="c-value" href="mailto:hello@lumatrace.team">hello@lumatrace.team</a>
+          </div>
+          <div class="contact-row">
+            <span class="c-label">TEL</span>
+            <span class="c-value">+86 138 0000 0000（占位）</span>
+          </div>
+          <div class="contact-row">
+            <span class="c-label">ADDRESS</span>
+            <span class="c-value">上海市 示例地址（占位）</span>
+          </div>
+          <div class="contact-row">
+            <span class="c-label">WECHAT</span>
+            <span class="c-value">公众号（占位）</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <a class="footer-brand" href="#top" aria-label="回到观测点">
+        <img src="assets/mark-256.png" alt="" width="22" height="22">
+        <span>溯光 LumaTrace</span>
+      </a>
+      <p class="footer-motto">LIGHT / TRACE / OBSERVATION</p>
+      <a class="footer-back" href="#top">返回观测点 ↑</a>
+    </div>
+    <div class="wrap footer-bottom">
+      <span class="footer-seal" data-reveal aria-hidden="true">溯</span>
+      <p class="footer-colophon">本页为纯 HTML/CSS 手排版，无外部依赖 · LT-WEB-01 / REV.A · © <span id="year">2026</span> 溯光 LumaTrace</p>
+      <p class="footer-icp">沪ICP备 20XX000000 号</p>
+      <button class="still-toggle" type="button" aria-pressed="false" title="暂停装饰性动效，回到静观">静观</button>
+    </div>
+  </footer>
+</body>
+</html>

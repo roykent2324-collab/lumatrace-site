@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>溯光 LumaTrace · 名片（90×54mm 双面）</title>
+<style>
+  /* ============================================================
+     溯光 LumaTrace — 双面名片 · 深空观测
+     成品 90×54mm，出血 96×60mm（四边 3mm）→ 页面 96×60mm
+     正面：深空黑满版 + 丝印月白 + 徽标 3 点钟走线收于一枚星芒
+     反面：月白棉纸不印底，墨黑文字，深青标签，右下「溯」印
+     付印前请让印厂基于本稿拼版、转曲并打样。
+     ============================================================ */
+  :root {
+    --serif: "SimSun", "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", serif;
+    --body: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    --mono: "Cascadia Mono", "Cascadia Code", "Consolas", "SFMono-Regular", "Menlo", monospace;
+    --din: "Bahnschrift", "DIN Alternate", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --night: #05070b;
+    --moon: #e9edf2;
+    --paper: #eff1f4;
+    --ink: #0a0c10;
+    --cyan: #1e6a75;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: #0e0f11; }
+  body { margin: 0; }
+
+  /* ---------- 屏幕预览 ---------- */
+  @media screen {
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(80% 60% at 50% 0%, rgba(86, 200, 216, 0.05), transparent 60%),
+        #101114;
+      font-family: var(--mono);
+      padding: 12mm 6mm;
+    }
+    .sheet { display: flex; flex-direction: column; align-items: center; gap: 9mm; }
+    .hint {
+      margin: 0 0 2mm;
+      max-width: 96mm;
+      font-size: 10.5px;
+      line-height: 2;
+      letter-spacing: 0.06em;
+      color: #6d727a;
+      text-align: center;
+    }
+    .card-wrap { margin: 0; display: flex; flex-direction: column; gap: 3mm; }
+    .card-label {
+      font-size: 9.5px;
+      letter-spacing: 0.32em;
+      color: #7d828a;
+    }
+    .card {
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+  }
+
+  /* ---------- 卡片通用 ---------- */
+  .card {
+    position: relative;
+    width: 96mm;
+    height: 60mm;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 成品裁切区（trim）：90×54mm，距页面四边 3mm */
+  .trim {
+    position: absolute;
+    inset: 3mm;
+  }
+
+  /* ---------- 正面 ---------- */
+  .card-front {
+    background: var(--night);
+    color: var(--moon);
+  }
+
+  .front-halo {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(30% 42% at 50% 36%, rgba(86, 200, 216, 0.09), rgba(86, 200, 216, 0.02) 55%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .front-mark {
+    position: absolute;
+    left: 45mm;
+    top: 19mm;
+    width: 24mm;
+    height: 24mm;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 3mm rgba(86, 200, 216, 0.22));
+  }
+
+  .front-walkline {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .front-name {
+    position: absolute;
+    left: 45mm;
+    top: 34mm;
+    transform: translateX(-50%);
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 9pt;
+    line-height: 1;
+    letter-spacing: 0.26em;
+    text-indent: 0.26em;
+    color: var(--moon);
+    white-space: nowrap;
+  }
+
+  .front-latin {
+    position: absolute;
+    left: 45mm;
+    top: 38.6mm;
+    transform: translateX(-50%);
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 5.5pt;
+    line-height: 1;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: rgba(233, 241, 245, 0.85);
+    white-space: nowrap;
+  }
+
+  .front-foot {
+    position: absolute;
+    left: 8mm;
+    right: 8mm;
+    bottom: 5mm;
+    border-top: 0.2mm solid rgba(233, 241, 245, 0.55);
+    padding-top: 1.6mm;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 5.5pt;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: rgba(233, 241, 245, 0.6);
+    white-space: nowrap;
+  }
+
+  /* ---------- 反面 ---------- */
+  .card-back {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .back-name {
+    position: absolute;
+    left: 8mm;
+    top: 8mm;
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 11pt;
+    line-height: 1.15;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+  }
+
+  .back-title {
+    position: absolute;
+    left: 8mm;
+    top: 14.2mm;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 6.5pt;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    color: var(--cyan);
+    white-space: nowrap;
+  }
+
+  .back-rule {
+    position: absolute;
+    left: 8mm;
+    top: 18.6mm;
+    width: 50mm;
+    height: 0.1mm;
+    background: rgba(10, 12, 16, 0.75);
+  }
+
+  .back-contact {
+    position: absolute;
+    left: 8mm;
+    top: 24mm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 52mm;
+  }
+
+  .back-contact li {
+    display: flex;
+    align-items: baseline;
+    gap: 3mm;
+    padding-block: 1.05mm;
+    border-bottom: 0.1mm solid rgba(10, 12, 16, 0.18);
+    white-space: nowrap;
+  }
+
+  .back-contact li:last-child {
+    border-bottom: 0;
+  }
+
+  .k {
+    flex: none;
+    width: 12mm;
+    font-family: var(--mono);
+    font-size: 5.5pt;
+    line-height: 1.2;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+  }
+
+  .v {
+    font-family: var(--din);
+    font-size: 6.5pt;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .qr-zone {
+    position: absolute;
+    left: 64mm;
+    top: 8mm;
+    width: 18mm;
+    height: 18mm;
+  }
+
+  .qr-frame {
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    display: grid;
+    place-items: center;
+  }
+
+  .qr-frame span {
+    font-family: var(--mono);
+    font-size: 1.5mm;
+    letter-spacing: 0.16em;
+    color: #9aa0a6;
+    background: #ffffff;
+    padding: 0.6mm 1mm;
+  }
+
+  /* 取景角标位于净空区之外（真码四周白边 ≥3mm） */
+  .qr-corner {
+    position: absolute;
+    width: 2.4mm;
+    height: 2.4mm;
+    border: 0.22mm solid rgba(10, 12, 16, 0.85);
+  }
+  .qr-corner.tl { top: -1.2mm; left: -1.2mm; border-right: 0; border-bottom: 0; }
+  .qr-corner.tr { top: -1.2mm; right: -1.2mm; border-left: 0; border-bottom: 0; }
+  .qr-corner.bl { bottom: -1.2mm; left: -1.2mm; border-right: 0; border-top: 0; }
+  .qr-corner.br { bottom: -1.2mm; right: -1.2mm; border-left: 0; border-top: 0; }
+
+  .qr-note {
+    position: absolute;
+    left: 64mm;
+    top: 27.6mm;
+    width: 18mm;
+    margin: 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 5pt;
+    letter-spacing: 0.14em;
+    color: rgba(10, 12, 16, 0.55);
+  }
+
+  .back-seal {
+    position: absolute;
+    right: 6mm;
+    bottom: 6mm;
+    width: 5mm;
+    height: 5mm;
+    border: 0.12mm solid var(--cyan);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 3.1mm;
+    line-height: 1;
+    color: var(--cyan);
+    opacity: 0.85;
+  }
+
+  .back-foot {
+    position: absolute;
+    left: 8mm;
+    bottom: 4.5mm;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 5.5pt;
+    letter-spacing: 0.22em;
+    color: rgba(10, 12, 16, 0.55);
+    white-space: nowrap;
+  }
+
+  /* ---------- 打印 ---------- */
+  @page {
+    size: 96mm 60mm;
+    margin: 0;
+  }
+
+  @media print {
+    html, body { background: #ffffff; }
+    body { padding: 0; margin: 0; display: block; }
+    .hint, .card-label { display: none; }
+    .sheet { display: block; }
+    .card-wrap { display: block; }
+    .card {
+      box-shadow: none;
+      break-after: page;
+      page-break-after: always;
+    }
+    .card-wrap:last-child .card {
+      break-after: auto;
+      page-break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <p class="hint">屏幕预览 · 印刷页面 96×60mm（含 3mm 出血）· 成品 90×54mm · 双面 · 联系信息与二维码为占位</p>
+
+  <figure class="card-wrap">
+    <figcaption class="card-label">正面 · FRONT（深空黑 + 丝印月白 + 走线星芒烫哑银）</figcaption>
+    <div class="card card-front">
+      <div class="front-halo" aria-hidden="true"></div>
+      <div class="trim">
+        <img class="front-mark" src="assets/mark.png" alt="溯光 LumaTrace 徽标">
+        <svg class="front-walkline" viewBox="0 0 90 54" aria-hidden="true">
+          <polyline points="57,19 63,19 66.12,15.88 76.5,15.88"
+            fill="none" stroke="#e9edf2" stroke-width="0.2" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M12 1.4c.72 6.2 4.42 9.9 10.6 10.6-6.18.72-9.88 4.42-10.6 10.6-.72-6.18-4.42-9.88-10.6-10.6 6.18-.72 9.88-4.42 10.6-10.6Z"
+            fill="#dfe2e5" transform="translate(76.4 14.63) scale(0.1042)"/>
+        </svg>
+        <p class="front-name">溯光</p>
+        <p class="front-latin">LUMATRACE</p>
+        <p class="front-foot">OPTICAL INTELLIGENCE · PHOTONIC SYSTEMS</p>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="card-wrap">
+    <figcaption class="card-label">反面 · BACK（月白棉纸不印底 · 联系人为示例）</figcaption>
+    <div class="card card-back">
+      <div class="trim">
+        <p class="back-name">李溯</p>
+        <p class="back-title">联合创始人 / CO-FOUNDER</p>
+        <span class="back-rule" aria-hidden="true"></span>
+        <ul class="back-contact">
+          <li><span class="k">TEL</span><span class="v">+86 138 0000 0000</span></li>
+          <li><span class="k">EMAIL</span><span class="v">hello@lumatrace.team</span></li>
+          <li><span class="k">WEB</span><span class="v">www.lumatrace.team</span></li>
+          <li><span class="k">ADDR</span><span class="v">上海市 示例地址（占位）</span></li>
+        </ul>
+        <div class="qr-zone" role="img" aria-label="二维码占位：替换为官网二维码，码内保持空白，四周白边不小于 3mm">
+          <span class="qr-corner tl" aria-hidden="true"></span>
+          <span class="qr-corner tr" aria-hidden="true"></span>
+          <span class="qr-corner bl" aria-hidden="true"></span>
+          <span class="qr-corner br" aria-hidden="true"></span>
+          <div class="qr-frame"><span>QR 占位</span></div>
+        </div>
+        <p class="qr-note">SCAN · 联络</p>
+        <span class="back-seal" aria-hidden="true">溯</span>
+        <p class="back-foot">LUMATRACE · 把光的来路，走一遍</p>
+      </div>
+    </div>
+  </figure>
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# 本地应用配置（Claude 预览服务器等），不进仓库
+.claude/
+
+# 工具虚拟环境
+tools/.venv/
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
