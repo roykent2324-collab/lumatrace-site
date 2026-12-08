@@ -4,6 +4,13 @@
 
 以深空的负空间为纸、以白色线稿为墨：一枚四芒星悬在一条垂直光轴上，宋体编辑排版像观测日志，页面边缘像仪器图纸——「溯」是逆流而上、追问本源，「光」是载体也是方法。官网与名片共用同一套坐标、颜色与工艺纪律。
 
+## 线上地址
+
+- 网站（GitHub Pages）：<https://roykent2324-collab.github.io/lumatrace-site/>
+- 仓库：<https://github.com/roykent2324-collab/lumatrace-site>
+
+更新方式：修改文件后推送 `main` 分支即可，GitHub Pages 会自动重新发布（约 1 分钟）。绑定自定义域名：仓库 Settings → Pages → Custom domain。
+
 ---
 
 ## 交付物清单
