@@ -257,13 +257,10 @@
     place-items: center;
   }
 
-  .qr-frame span {
-    font-family: var(--mono);
-    font-size: 1.5mm;
-    letter-spacing: 0.16em;
-    color: #9aa0a6;
-    background: #ffffff;
-    padding: 0.6mm 1mm;
+  .qr-img {
+    width: 14mm;
+    height: 14mm;
+    display: block;
   }
 
   /* 取景角标位于净空区之外（真码四周白边 ≥3mm） */
@@ -370,21 +367,21 @@
     <figcaption class="card-label">反面 · BACK（月白棉纸不印底 · 联系人为示例）</figcaption>
     <div class="card card-back">
       <div class="trim">
-        <p class="back-name">李溯</p>
-        <p class="back-title">联合创始人 / CO-FOUNDER</p>
+        <p class="back-name">赵小龙</p>
+        <p class="back-title">全栈开发 / FULL-STACK DEVELOPER</p>
         <span class="back-rule" aria-hidden="true"></span>
         <ul class="back-contact">
-          <li><span class="k">TEL</span><span class="v">+86 138 0000 0000</span></li>
-          <li><span class="k">EMAIL</span><span class="v">hello@lumatrace.team</span></li>
-          <li><span class="k">WEB</span><span class="v">www.lumatrace.team</span></li>
-          <li><span class="k">ADDR</span><span class="v">上海市 示例地址（占位）</span></li>
+          <li><span class="k">TEL</span><span class="v">185 8382 2937</span></li>
+          <li><span class="k">EMAIL</span><span class="v">2563246335@qq.com</span></li>
+          <li><span class="k">GITHUB</span><span class="v">roykent2324-collab</span></li>
+          <li><span class="k">ADDR</span><span class="v">四川省成都市</span></li>
         </ul>
-        <div class="qr-zone" role="img" aria-label="二维码占位：替换为官网二维码，码内保持空白，四周白边不小于 3mm">
+        <div class="qr-zone" role="img" aria-label="二维码：扫码访问溯光官网">
           <span class="qr-corner tl" aria-hidden="true"></span>
           <span class="qr-corner tr" aria-hidden="true"></span>
           <span class="qr-corner bl" aria-hidden="true"></span>
           <span class="qr-corner br" aria-hidden="true"></span>
-          <div class="qr-frame"><span>QR 占位</span></div>
+          <div class="qr-frame"><img class="qr-img" src="assets/qr.png" alt=""></div>
         </div>
         <p class="qr-note">SCAN · 联络</p>
         <span class="back-seal" aria-hidden="true">溯</span>

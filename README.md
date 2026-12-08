@@ -67,21 +67,18 @@ python -m http.server 4173
 
 ## 官网定制指南
 
-### 1. 替换占位文案
+### 1. 当前生效的信息（如需更换改这里）
 
-搜索以下占位符并替换（`index.html` 与 `card.html`）：
-
-- `hello@lumatrace.team` —— 官方邮箱（出现在联络表、复制按钮、加入我们链接）
-- `+86 138 0000 0000` —— 电话
-- `上海市 示例地址（占位）` —— 地址
-- `公众号（占位）` —— 微信公众号或其他渠道
-- `沪ICP备 20XX000000 号` —— 备案号（页脚）
-- `20XX` —— 观测记录日期
-- 成员姓名与职务：`index.html` 中 `.team-grid` 的四个 `<article class="member">`，增删时直接复制/删除整块；成员少于 3 人时建议删掉多余格子保持留白。
+- 邮箱：`2563246335@qq.com`（联络表、复制按钮、加入我们链接、名片反面）
+- 电话：`185 8382 2937 / 134 3854 8346`（官网联络表；名片反面用第一个号码）
+- 地址：`四川省成都市`
+- GitHub：`github.com/roykent2324-collab`（联络表第四行）
+- 页脚无 ICP 备案号（GitHub Pages 海外托管无需备案；如日后迁回国内托管并备案，再加回备案行）
+- 成员：`index.html` 中 `.team-grid` 的两个 `<article class="member">`（赵小龙、唐艺凯），增删时整块复制/删除，布局自适应。
 
 ### 2. 观测记录
 
-`#log` 版块目前只有一条占位记录。真实内容（实验、论文、思考）达到 3 条以上再展开使用；做法是复制整段 `<details class="log-item">`，把 `.log-date` 换成真实日期、`.log-title` 换成标题、`.log-body` 换成摘要。内容不足时可以整个删除该 section 与导航中的「记录」链接。
+`#log` 版块目前有一条「观测开始：网站上线」（2026.12）。后续真实内容（实验、论文、思考）的做法：复制整段 `<details class="log-item">`，把 `.log-date` 换成真实日期、`.log-title` 换成标题、`.log-body` 换成摘要。
 
 ### 3. 分享图与图标
 
@@ -120,15 +117,17 @@ python -m http.server 4173
 
 ### 替换联系人
 
-`card.html` 中 `.back-name`（姓名）、`.back-title`（职务）、`.back-contact` 四行（TEL / EMAIL / WEB / ADDR）与 `.back-foot`（底部标语）。
+`card.html` 中 `.back-name`（姓名）、`.back-title`（职务）、`.back-contact` 四行（TEL / EMAIL / GITHUB / ADDR）与 `.back-foot`（底部标语）。当前为赵小龙的个人名片。
 
 ### 二维码
 
-`.qr-frame` 内目前是「QR 占位」。替换时：
+`assets/qr.png` 已生成并指向当前线上地址（14mm 见方，四周白边 ≥3mm）。更换域名后重新生成：
 
-1. 生成指向官网的二维码（建议 ≥13mm 见方）；
-2. 居中放入 18×18mm 白色区域内，**四周保留 ≥3mm 纯白净空**；
-3. 码内不要放任何装饰（四角取景标已在净空区之外，可保留）。
+```powershell
+npx -y qrcode -o assets/qr.png -w 640 -m 4 "https://新网址/"
+```
+
+替换时保持：二维码显示尺寸 ≤14mm 左右、纸面白底净空 ≥3mm、码内不放任何装饰。
 
 ### 付印
 
