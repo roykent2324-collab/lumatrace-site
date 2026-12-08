@@ -429,12 +429,18 @@ html[data-theme="day"] .sky-star-c { opacity: 0.16; }
 }
 
 html[data-theme="night"] .ico-moon,
-html[data-theme="day"] .ico-sun {
+.theme-toggle .ico-moon {
   opacity: 1;
   color: var(--glow);
 }
 
+html[data-theme="day"] .ico-moon {
+  opacity: 0.36;
+  color: var(--faint);
+}
+
 html[data-theme="day"] .ico-sun {
+  opacity: 1;
   color: var(--gold);
 }
 

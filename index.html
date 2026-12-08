@@ -14,9 +14,11 @@
   <link rel="apple-touch-icon" href="assets/mark-256.png">
   <script>
     (function () {
-      var t = null;
-      try { t = localStorage.getItem('lumatrace-theme'); } catch (e) {}
-      if (t !== 'day' && t !== 'night') t = 'night';
+      var t = 'night';
+      try {
+        var saved = localStorage.getItem('lumatrace-theme');
+        if (saved === 'day' || saved === 'night') t = saved;
+      } catch (e) {}
       document.documentElement.dataset.theme = t;
       document.documentElement.classList.add('js');
     })();
