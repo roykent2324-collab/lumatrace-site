@@ -759,6 +759,64 @@ body.hero-inview .hero-halo {
   margin-top: 18px;
 }
 
+/* 观测读数：像仪器面板的一行数字 */
+.telemetry {
+  margin-top: clamp(36px, 5vh, 52px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.telemetry-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding-block: clamp(16px, 2.2vw, 22px);
+}
+
+.telemetry-cell + .telemetry-cell {
+  border-left: 1px solid var(--hairline);
+  padding-left: clamp(16px, 2vw, 24px);
+}
+
+.telemetry-num {
+  display: flex;
+  align-items: flex-end;
+  min-height: 32px;
+  font-family: var(--font-mono);
+  font-size: clamp(20px, 2.4vw, 26px);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-num.is-coord {
+  font-size: clamp(12.5px, 1.4vw, 15px);
+  letter-spacing: 0.04em;
+  color: var(--soft);
+  padding-bottom: 1px;
+}
+
+.telemetry-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+.telemetry-en {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+  color: var(--faint);
+}
+
 /* ---------- 03 · 信条 ---------- */
 .creed-list {
   display: grid;
@@ -900,7 +958,189 @@ body.hero-inview .hero-halo {
   transform: rotate(90deg);
 }
 
-/* ---------- 05 · 观测者 ---------- */
+/* ---------- 05 · 作品 ---------- */
+.work-list {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.work-item {
+  border-top: 1px solid var(--hairline);
+  transition: background 0.25s ease;
+}
+
+.work-item:hover {
+  background: var(--surface);
+}
+
+.work-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto 20px;
+  gap: clamp(16px, 3vw, 40px);
+  align-items: center;
+  padding-block: clamp(24px, 3.2vh, 32px);
+}
+
+.work-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.work-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--glow);
+  text-align: center;
+}
+
+.work-item[open] summary::after {
+  content: "−";
+}
+
+.work-head {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.work-index {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--glow);
+  opacity: 0.8;
+}
+
+.work-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(20px, 2.2vw, 26px);
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.work-en {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: var(--faint);
+}
+
+.work-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--hairline);
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.work-status::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.work-status.is-live {
+  color: var(--glow);
+  border-color: rgba(86, 200, 216, 0.35);
+}
+
+.work-status.is-prep {
+  color: var(--gold);
+  border-color: rgba(227, 185, 110, 0.3);
+}
+
+.work-body {
+  padding: 0 clamp(24px, 4vw, 48px) clamp(26px, 3.4vh, 34px) calc(56px + clamp(16px, 3vw, 40px));
+}
+
+.work-desc {
+  max-width: 48em;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.03em;
+  color: var(--dim);
+}
+
+.work-meta {
+  margin: clamp(18px, 2.6vh, 24px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 28px);
+  border-top: 1px solid var(--hairline);
+  padding-top: clamp(14px, 2vh, 18px);
+}
+
+.work-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.work-meta dt {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  color: var(--faint);
+}
+
+.work-meta dd {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.work-meta a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.work-meta a:hover {
+  color: #ffffff;
+  border-color: var(--glow);
+}
+
+.work-tags {
+  margin-top: clamp(16px, 2.2vh, 20px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.work-tags span {
+  border: 1px solid var(--hairline);
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--dim);
+}
+
+.works-foot {
+  margin-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+}
+
+/* ---------- 06 · 观测者 ---------- */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -992,10 +1232,31 @@ body.hero-inview .hero-halo {
   transform: translateX(6px);
 }
 
-/* ---------- 06 · 记录 ---------- */
+/* ---------- 07 · 记录 · 光轴时间线 ---------- */
+.log-timeline {
+  --log-pad: clamp(28px, 3.5vw, 44px);
+  position: relative;
+  padding-left: var(--log-pad);
+}
+
+.log-timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(86, 200, 216, 0.06), rgba(86, 200, 216, 0.32));
+}
+
 .log-item {
+  position: relative;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
+}
+
+.log-item + .log-item {
+  border-top: 0;
 }
 
 .log-item summary {
@@ -1023,6 +1284,23 @@ body.hero-inview .hero-halo {
 
 .log-item[open] summary::after {
   content: "−";
+}
+
+.log-marker {
+  position: absolute;
+  left: calc(3.5px - var(--log-pad));
+  top: calc(clamp(22px, 3vh, 28px) - 4.5px);
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+}
+
+.log-marker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--gold);
+  filter: drop-shadow(0 0 6px rgba(227, 185, 110, 0.45));
 }
 
 .log-date {
@@ -1057,7 +1335,7 @@ body.hero-inview .hero-halo {
   color: var(--dim);
 }
 
-/* ---------- 07 · 联络 ---------- */
+/* ---------- 08 · 联络 ---------- */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -1458,6 +1736,10 @@ a.c-value:hover {
     grid-row: 1;
   }
 
+  .work-item summary {
+    grid-template-columns: 36px minmax(0, 1fr) auto 20px;
+  }
+
   .process {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -1508,6 +1790,38 @@ a.c-value:hover {
 
   .log-body {
     padding-left: clamp(24px, 4vw, 48px);
+  }
+
+  .work-item summary {
+    grid-template-columns: minmax(0, 1fr) auto 18px;
+  }
+
+  .work-index {
+    display: none;
+  }
+
+  .work-body {
+    padding-left: clamp(24px, 4vw, 48px);
+  }
+
+  .work-meta {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .telemetry .telemetry-cell {
+    border-left: 0;
+    border-top: 1px solid var(--hairline);
+    padding-left: 4px;
+  }
+
+  .telemetry-cell:nth-child(1),
+  .telemetry-cell:nth-child(2) {
+    border-top: 0;
   }
 
   .footer-top,

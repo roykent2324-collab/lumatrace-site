@@ -17,7 +17,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `index.html` | 团队官网（单页，全部中文文案在此） |
+| `index.html` | 团队官网（单页，全部中文文案与作品条目在此） |
 | `css/style.css` | 全部样式：深色版式、响应式、降级动效、打印样式 |
 | `js/main.js` | 交互：图纸刻度尺、滚动显现、总线导航、复制邮箱、静观开关 |
 | `card.html` | 双面名片（90×54mm 成品 / 96×60mm 页面），屏幕预览与打印共用 |
@@ -76,9 +76,19 @@ python -m http.server 4173
 - 页脚无 ICP 备案号（GitHub Pages 海外托管无需备案；如日后迁回国内托管并备案，再加回备案行）
 - 成员：`index.html` 中 `.team-grid` 的两个 `<article class="member">`（赵小龙、唐艺凯），增删时整块复制/删除，布局自适应。
 
-### 2. 观测记录
+### 2. 作品与观测记录
 
-`#log` 版块目前有一条「观测开始：网站上线」（2026.12）。后续真实内容（实验、论文、思考）的做法：复制整段 `<details class="log-item">`，把 `.log-date` 换成真实日期、`.log-title` 换成标题、`.log-body` 换成摘要。
+#### 作品（#works）
+
+「光落成物」每条作品是一段 `<details class="work-item">`：摘要行有编号、名称、英文标签与状态章，展开后是说明、三列元信息（参与 / 上线 / 链接）与技术标签。
+
+- 状态章：`work-status is-live`（已上线，青色）或 `work-status is-prep`（校准中，金色）。
+- **LT-W-002、LT-W-003 目前是「观测目标」占位条目**——它们描述方向而非已完成的成果。拿到真实项目后替换标题、说明、标签与元信息；新增作品复制整段 `<li class="work-item">…</li>`，改 `work-index` 与 `LT-W-00x` 编号即可。
+- 序章末尾的「读数」（`.telemetry`：观测者 / 研究方向 / 上线作品 / 观测地）是手写数字，团队或作品数量变化时同步更新。
+
+#### 观测记录（#log）
+
+「光轴时间线」：每条记录是一段 `<details class="log-item">`，左侧竖线与金色星点由 `.log-timeline` 统一绘制。现有两条（网站上线、名片付印稿，2026.12）。后续真实内容（实验、论文、思考）的做法：复制整段 `<details class="log-item">`，把 `.log-date` 换成真实日期、`.log-title` 换成标题、`.log-badge` 换成标签、`.log-body` 换成摘要。
 
 ### 3. 分享图与图标
 
@@ -121,10 +131,10 @@ python -m http.server 4173
 
 ### 二维码
 
-`assets/qr.png` 已生成并指向当前线上地址（14mm 见方，四周白边 ≥3mm）。更换域名后重新生成：
+`assets/qr.png` 已生成并指向官网作品区（`https://roykent2324-collab.github.io/lumatrace-site/#works`，扫码直达「光落成物」；14mm 见方，四周白边 ≥3mm）。更换域名后重新生成：
 
 ```powershell
-npx -y qrcode -o assets/qr.png -w 640 -m 4 "https://新网址/"
+npx -y qrcode -o assets/qr.png -w 640 -m 4 "https://新网址/#works"
 ```
 
 替换时保持：二维码显示尺寸 ≤14mm 左右、纸面白底净空 ≥3mm、码内不放任何装饰。
