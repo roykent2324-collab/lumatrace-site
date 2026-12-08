@@ -81,12 +81,23 @@
   const header = document.querySelector('.site-header');
   const progress = document.querySelector('.scroll-progress');
   if (header) {
+    let lastY = window.scrollY;
+    const compact = window.matchMedia('(max-width: 880px)');
     const onScroll = () => {
+      const y = window.scrollY;
       const threshold = window.innerHeight * 0.2;
-      header.classList.toggle('is-scrolled', window.scrollY > threshold);
+      header.classList.toggle('is-scrolled', y > threshold);
+      const dy = y - lastY;
+      const focusInHeader = header.contains(document.activeElement);
+      if (compact.matches && y > 180 && dy > 4 && !focusInHeader) {
+        header.classList.add('is-hidden');
+      } else if (!compact.matches || dy < -4 || y <= 180) {
+        header.classList.remove('is-hidden');
+      }
+      lastY = y;
       if (progress) {
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+        const p = max > 0 ? Math.min(1, y / max) : 0;
         progress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
       }
     };
@@ -112,14 +123,39 @@
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          for (const link of navLinks) link.classList.remove('is-active');
+          for (const link of navLinks) {
+            link.classList.remove('is-active');
+            link.removeAttribute('aria-current');
+          }
           const link = byId.get(entry.target);
-          if (link) link.classList.add('is-active');
+          if (link) {
+            link.classList.add('is-active');
+            link.setAttribute('aria-current', 'location');
+            if (window.innerWidth <= 880) {
+              link.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+            }
+          }
         }
       },
       { rootMargin: '-42% 0px -52% 0px' }
     );
     sections.forEach((s) => navIo.observe(s));
+
+    /* 回到首屏时清空高亮（首屏不属于任何导航项） */
+    const heroSection = document.querySelector('.hero');
+    if (heroSection) {
+      const heroNavIo = new IntersectionObserver(
+        (entries) => {
+          if (!entries[0].isIntersecting) return;
+          for (const link of navLinks) {
+            link.classList.remove('is-active');
+            link.removeAttribute('aria-current');
+          }
+        },
+        { rootMargin: '-42% 0px -52% 0px' }
+      );
+      heroNavIo.observe(heroSection);
+    }
   }
 
   /* ---------- 光晕呼吸：仅首屏可见时运行 ---------- */
@@ -138,6 +174,7 @@
 
   /* ---------- 复制邮箱 ---------- */
   const copyBtn = document.querySelector('.copy-btn');
+  const copyStatus = document.getElementById('copy-status');
   if (copyBtn) {
     let copyTimer = 0;
     copyBtn.addEventListener('click', async () => {
@@ -161,13 +198,43 @@
       }
       copyBtn.classList.add('is-copied', 'pulse');
       copyBtn.textContent = '已复制';
+      if (copyStatus) copyStatus.textContent = '邮箱已复制';
       window.clearTimeout(copyTimer);
       copyTimer = window.setTimeout(() => {
         copyBtn.classList.remove('is-copied', 'pulse');
         copyBtn.textContent = '复制邮箱';
+        if (copyStatus) copyStatus.textContent = '';
       }, 1800);
     });
   }
+
+  /* ---------- 白天 / 夜晚主题 ---------- */
+  const themeBtn = document.querySelector('.theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const syncTheme = () => {
+    const isDay = document.documentElement.dataset.theme === 'day';
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(isDay));
+      themeBtn.setAttribute('aria-label', isDay ? '切换到夜晚主题' : '切换到白天主题');
+    }
+    if (themeMeta) themeMeta.content = isDay ? '#EFF1F4' : '#05070B';
+  };
+  syncTheme();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'day' ? 'night' : 'day';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('lumatrace-theme', next);
+      } catch (e) {
+        /* 隐私模式下忽略 */
+      }
+      syncTheme();
+    });
+  }
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => document.documentElement.classList.add('theme-ready'));
+  });
 
   /* ---------- 静观开关 ---------- */
   const stillBtn = document.querySelector('.still-toggle');
